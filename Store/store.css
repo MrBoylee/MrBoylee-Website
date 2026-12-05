@@ -55,11 +55,11 @@
 }
 .bd-card:hover{ transform:translateY(-4px); box-shadow:var(--bd-shadow); }
 .bd-card-img{
-  width:100%; aspect-ratio:3/4; object-fit:cover; cursor:pointer; background:#f1efe9;
+  width:100%; aspect-ratio:4/3; object-fit:cover; cursor:pointer; background:#f1efe9;
   transition:transform .5s ease;
 }
 .bd-card:hover .bd-card-img{ transform:scale(1.04); }
-.bd-card-body{ padding:14px 16px 18px; display:flex; flex-direction:column; gap:6px; flex:1; }
+.bd-card-body{ padding:10px 12px 14px; display:flex; flex-direction:column; gap:6px; flex:1; }
 .bd-card-name{ margin:0; font-size:17px; font-weight:600; letter-spacing:.2px; }
 .bd-card-cat{
   margin:0; font-size:11px; text-transform:uppercase; letter-spacing:1.5px;
