@@ -25,11 +25,13 @@
 }
 
 .ars-featured {
-  margin:4px 0 30px;
-  display: none;       
+  margin:4px 0 30px;     
 }   
 .ars-sec-title{
-  font-size:13px; text-transform:uppercase; letter-spacing:2.5px;
+  font-size:13px; 
+  display: none; 
+  text-transform:uppercase; 
+  letter-spacing:2.5px;
   color:var(--ars-accent-ink); margin:0 0 14px; font-family:Arial,sans-serif; font-weight:700;
 }
 .ars-featured-grid {
