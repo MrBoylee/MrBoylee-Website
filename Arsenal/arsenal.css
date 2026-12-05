@@ -17,7 +17,7 @@
 .ars-root button{ font-family:inherit; }
 .ars-is-hidden, .is-hidden{ display:none !important; }
 
-.ars-status{ min-height:22px; margin:6px 0 16px; font-size:14px; color:var(--ars-muted); }
+.ars-status{ min-height:22px; margin:0 0 0; display: none; font-size:14px; color:var(--ars-muted); }
 .ars-status.is-error{ color:#a13232; }
 .ars-retry{
   margin-left:10px; padding:5px 14px; font-size:13px; cursor:pointer;
