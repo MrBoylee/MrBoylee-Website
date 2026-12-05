@@ -24,14 +24,19 @@
   border-radius:999px; border:1px solid #a13232; background:#fff; color:#a13232;
 }
 
-.ars-featured{ margin:4px 0 30px; }
+.ars-featured {
+  margin:4px 0 30px;
+  display: none;       
+}   
 .ars-sec-title{
   font-size:13px; text-transform:uppercase; letter-spacing:2.5px;
-  display: none;
   color:var(--ars-accent-ink); margin:0 0 14px; font-family:Arial,sans-serif; font-weight:700;
 }
-.ars-featured-grid{
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px;
+.ars-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
 }
 
 .ars-controls{ margin-bottom:14px; }
