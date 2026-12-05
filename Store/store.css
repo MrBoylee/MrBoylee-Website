@@ -17,9 +17,9 @@
 
 .bd-controls{ margin-bottom:14px; }
 .bd-search{
-  width:100%; padding:13px 16px; font-size:15px; color:var(--bd-ink);
-  border:1px solid var(--bd-line); border-radius:999px; background:#fff;
-  font-family:Arial,Helvetica,sans-serif; outline:none; transition:border-color .2s, box-shadow .2s;
+  width:100%; padding:13px 18px; font-size:15px; color:var(--ars-ink);
+  border:1px solid var(--ars-line); border-radius:12px; background:#fff; outline:none;
+  transition:border-color .2s, box-shadow .2s;
 }
 .bd-search:focus{ border-color:var(--bd-ink); box-shadow:0 0 0 3px rgba(20,22,27,.07); }
 
