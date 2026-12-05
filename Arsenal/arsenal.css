@@ -71,7 +71,7 @@
 }
 .ars-card-body{ padding:14px 16px 18px; display:flex; flex-direction:column; gap:6px; flex:1; }
 .ars-card-cat{
-  margin:0; font-size:10.5px; text-transform:uppercase; letter-spacing:1.6px; color:var(--ars-accent-ink); font-weight:700;
+  margin:0; font-size:10.5px; margin-bottom: 16px; text-transform:uppercase; letter-spacing:1.6px; color:var(--ars-accent-ink); font-weight:700;
 }
 .ars-card-name{ margin:0; font-size:12px; }
 .ars-card-short{
