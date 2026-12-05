@@ -42,10 +42,12 @@
   border-radius:999px; border:1px solid #a33; background:#fff; color:#a33;
 }
 
-.bd-grid{
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
-  gap:22px;
+.bd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 16px;
 }
+
 .bd-card{
   background:#fff; border:1px solid var(--bd-line); border-radius:var(--bd-radius);
   overflow:hidden; display:flex; flex-direction:column;
