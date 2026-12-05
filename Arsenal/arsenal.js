@@ -27,6 +27,12 @@
   function safeUrl(u) { return isSafeUrl(u) ? u : ''; }
   function text(v) { return String(v == null ? '' : v); }
 
+  function formatPrice(v) {
+    var s = text(v).trim();
+    if (!s) return '';
+    return s.charAt(0) === '$' ? s : '$' + s;
+  }
+
   /* ================= data loading ================= */
   function load() {
     App.loading = true; App.error = null; render();
@@ -132,9 +138,9 @@
     wrap.className = 'ars-video';
     if (yt) {
       var ifr = document.createElement('iframe');
-      ifr.src = 'https://www.youtube-nocookie.com/embed/' + yt;
+      ifr.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&mute=1&playsinline=1';
       ifr.setAttribute('allowfullscreen', '');
-      ifr.setAttribute('allow', 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+      ifr.setAttribute('allow', 'autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
       ifr.loading = 'lazy';
       ifr.title = 'Product video';
       wrap.appendChild(ifr);
@@ -142,7 +148,13 @@
     }
     if (/\.(mp4|webm|ogv|ogg|mov|m4v)(\?|#|$)/i.test(url) || /cloudinary\.com/i.test(url)) {
       var v = document.createElement('video');
-      v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.src = url;
+      v.controls = true;
+      v.autoplay = true;
+      v.muted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.preload = 'metadata';
+      v.src = url;
       wrap.appendChild(v);
       return wrap;
     }
@@ -225,9 +237,9 @@
     }
     var foot = document.createElement('div'); foot.className = 'ars-card-foot';
     if (p.price) {
-      var pr = document.createElement('span'); pr.className = 'ars-card-price'; pr.textContent = p.price;
+      var pr = document.createElement('span'); pr.className = 'ars-card-price'; pr.textContent = formatPrice(p.price);
       if (p.comparePrice) {
-        var cp = document.createElement('span'); cp.className = 'ars-compare'; cp.textContent = p.comparePrice;
+        var cp = document.createElement('span'); cp.className = 'ars-compare'; cp.textContent = formatPrice(p.comparePrice);
         pr.appendChild(cp);
       }
       foot.appendChild(pr);
@@ -281,6 +293,111 @@
     if (App.page < total) mk('Next ›', App.page + 1, false);
   }
 
+  function buildMediaSlideshow(p) {
+    var media = document.createElement('div');
+    media.className = 'ars-media';
+
+    var vid = videoNode(p.video);
+    if (vid) {
+      vid.style.order = '1';
+      media.appendChild(vid);
+      var vEl = vid.querySelector('video');
+      if (vEl) {
+        vEl.autoplay = true;
+        vEl.muted = true;
+        vEl.loop = true;
+        vEl.playsInline = true;
+        vEl.play().catch(function () {});
+      }
+    }
+
+    var slides = [];
+    if (p.image) {
+      var mainSlide = document.createElement('div');
+      mainSlide.className = 'ars-slide';
+      var img = document.createElement('img');
+      img.className = 'ars-main-img';
+      img.src = p.image;
+      img.alt = p.name;
+      mainSlide.appendChild(img);
+      slides.push(mainSlide);
+    }
+
+    p.gallery.forEach(function (g) {
+      var galSlide = document.createElement('div');
+      galSlide.className = 'ars-slide';
+      var gi = document.createElement('img');
+      gi.className = 'ars-gallery-img';
+      gi.loading = 'lazy';
+      gi.src = g;
+      gi.alt = p.name + ' — screenshot';
+      galSlide.appendChild(gi);
+      slides.push(galSlide);
+    });
+
+    if (slides.length > 0) {
+      var slideshow = document.createElement('div');
+      slideshow.className = 'ars-slideshow';
+      slideshow.style.order = '2';
+
+      var track = document.createElement('div');
+      track.className = 'ars-slides-track';
+      slides.forEach(function (s) { track.appendChild(s); });
+      slideshow.appendChild(track);
+
+      var currentIndex = 0;
+      var dots = [];
+      var dotsContainer = null;
+
+      if (slides.length > 1) {
+        var prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'ars-slide-btn prev';
+        prevBtn.textContent = '❮';
+
+        var nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'ars-slide-btn next';
+        nextBtn.textContent = '❯';
+
+        dotsContainer = document.createElement('div');
+        dotsContainer.className = 'ars-slide-dots';
+
+        slides.forEach(function (_, i) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'ars-slide-dot' + (i === 0 ? ' active' : '');
+          dot.addEventListener('click', function () { moveToSlide(i); });
+          dotsContainer.appendChild(dot);
+          dots.push(dot);
+        });
+
+        function moveToSlide(index) {
+          currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+          track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+          dots.forEach(function (dot, i) {
+            dot.classList.toggle('active', i === currentIndex);
+          });
+        }
+
+        nextBtn.addEventListener('click', function () {
+          moveToSlide(currentIndex < slides.length - 1 ? currentIndex + 1 : 0);
+        });
+        prevBtn.addEventListener('click', function () {
+          moveToSlide(currentIndex > 0 ? currentIndex - 1 : slides.length - 1);
+        });
+
+        slideshow.appendChild(prevBtn);
+        slideshow.appendChild(nextBtn);
+        slideshow.appendChild(dotsContainer);
+      }
+
+      media.appendChild(slideshow);
+    }
+
+    return media;
+  }
+
   /* ================= detail rendering ================= */
   function renderDetail(p, requestedId) {
     var d = el('ars-detail'); d.innerHTML = '';
@@ -306,21 +423,7 @@
     }
 
     var wrap = document.createElement('div'); wrap.className = 'ars-detail-wrap';
-
-    var media = document.createElement('div'); media.className = 'ars-media';
-    if (p.image) {
-      var img = document.createElement('img');
-      img.className = 'ars-main-img'; img.src = p.image; img.alt = p.name;
-      media.appendChild(img);
-    }
-    var vid = videoNode(p.video);
-    if (vid) media.appendChild(vid);
-    p.gallery.forEach(function (g) {
-      var gi = document.createElement('img');
-      gi.className = 'ars-gallery-img'; gi.loading = 'lazy'; gi.src = g; gi.alt = p.name + ' — screenshot';
-      media.appendChild(gi);
-    });
-    wrap.appendChild(media);
+    wrap.appendChild(buildMediaSlideshow(p));
 
     var info = document.createElement('div'); info.className = 'ars-info';
     if (p.category) {
@@ -330,9 +433,9 @@
     var name = document.createElement('h2'); name.className = 'ars-d-name'; name.textContent = p.name;
     info.appendChild(name);
     if (p.price) {
-      var pr = document.createElement('p'); pr.className = 'ars-d-price'; pr.textContent = p.price;
+      var pr = document.createElement('p'); pr.className = 'ars-d-price'; pr.textContent = formatPrice(p.price);
       if (p.comparePrice) {
-        var cp = document.createElement('span'); cp.className = 'ars-compare'; cp.textContent = p.comparePrice;
+        var cp = document.createElement('span'); cp.className = 'ars-compare'; cp.textContent = formatPrice(p.comparePrice);
         pr.appendChild(cp);
       }
       info.appendChild(pr);
@@ -366,7 +469,7 @@
     if (p.checkout) {
       var buy = document.createElement('a');
       buy.className = 'ars-d-buy'; buy.href = p.checkout; buy.target = '_blank'; buy.rel = 'noopener';
-      buy.textContent = (p.price ? 'Buy Now — ' + p.price : 'Buy Now') + ' →';
+      buy.textContent = (p.price ? 'Buy Now — ' + formatPrice(p.price) : 'Buy Now') + ' →';
       info.appendChild(buy);
       var note = document.createElement('p'); note.className = 'ars-d-note';
       note.textContent = 'Secure checkout and instant delivery via Lemon Squeezy.';
@@ -402,47 +505,10 @@
     }
     load();
   }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
-  } else { init(); }
-  document.addEventListener('DOMContentLoaded', () => {
-  const video = document.querySelector('.ars-video video');
-  if (video) {
-    video.autoplay = true;
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.play().catch(e => console.log("Auto-play prevented"));
+  } else {
+    init();
   }
-
-  const track = document.querySelector('.ars-slides-track');
-  const slides = document.querySelectorAll('.ars-slide');
-  const dotsContainer = document.querySelector('.ars-slide-dots');
-  if (!track || slides.length === 0) return;
-
-  let currentIndex = 0;
-
-  dotsContainer.innerHTML = '';
-  slides.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.className = `ars-slide-dot ${i === 0 ? 'active' : ''}`;
-    dot.addEventListener('click', () => moveToSlide(i));
-    dotsContainer.appendChild(dot);
-  });
-
-  const dots = document.querySelectorAll('.ars-slide-dot');
-
-  function moveToSlide(index) {
-    currentIndex = Math.max(0, Math.min(index, slides.length - 1));
-    track.style.transform = `translateX(-${currentIndex * 100}%)`;
-    dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
-  }
-
-  document.querySelector('.ars-slide-btn.next')?.addEventListener('click', () => {
-    moveToSlide(currentIndex < slides.length - 1 ? currentIndex + 1 : 0);
-  });
-
-  document.querySelector('.ars-slide-btn.prev')?.addEventListener('click', () => {
-    moveToSlide(currentIndex > 0 ? currentIndex - 1 : slides.length - 1);
-  });
 })();
