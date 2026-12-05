@@ -126,7 +126,41 @@
   width:100%; border-radius:var(--ars-radius); background:var(--ars-soft);
   aspect-ratio:16/10; object-fit:cover;
 }
-/* Start of the show */
+.ars-video{ position:relative; aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden; margin-top:14px; }
+.ars-video iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.ars-video video{ width:100%; height:100%; display:block; }
+.ars-gallery-img{
+  width:100%; border-radius:12px; margin-top:14px; background:var(--ars-soft);
+}
+/* Begining of Css */
+.ars-media {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ars-slideshow {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+}
+
+.ars-slides-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease;
+}
+
+.ars-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  height: 100%;
+}
+
 .ars-video {
   position: relative;
   width: 100%;
@@ -146,15 +180,58 @@
   object-fit: cover;
 }
 
-.ars-video video {
-  pointer-events: none;
+.ars-main-img,
+.ars-gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.ars-video video::-webkit-media-controls,
-.ars-video video::-webkit-media-controls-enclosure,
-.ars-video video::-webkit-media-controls-panel {
-  display: none !important;
-  -webkit-appearance: none;
+.ars-slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ars-slide-btn.prev { left: 10px; }
+.ars-slide-btn.next { right: 10px; }
+
+.ars-slide-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+
+.ars-slide-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
+
+.ars-slide-dot.active {
+  background: #fff;
+  transform: scale(1.2);
 }
 /* End of autoplay videos */
 
