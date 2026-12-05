@@ -402,8 +402,47 @@
     }
     load();
   }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else { init(); }
+  document.addEventListener('DOMContentLoaded', () => {
+  const video = document.querySelector('.ars-video video');
+  if (video) {
+    video.autoplay = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.play().catch(e => console.log("Auto-play prevented"));
+  }
+
+  const track = document.querySelector('.ars-slides-track');
+  const slides = document.querySelectorAll('.ars-slide');
+  const dotsContainer = document.querySelector('.ars-slide-dots');
+  if (!track || slides.length === 0) return;
+
+  let currentIndex = 0;
+
+  dotsContainer.innerHTML = '';
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = `ars-slide-dot ${i === 0 ? 'active' : ''}`;
+    dot.addEventListener('click', () => moveToSlide(i));
+    dotsContainer.appendChild(dot);
+  });
+
+  const dots = document.querySelectorAll('.ars-slide-dot');
+
+  function moveToSlide(index) {
+    currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+  }
+
+  document.querySelector('.ars-slide-btn.next')?.addEventListener('click', () => {
+    moveToSlide(currentIndex < slides.length - 1 ? currentIndex + 1 : 0);
+  });
+
+  document.querySelector('.ars-slide-btn.prev')?.addEventListener('click', () => {
+    moveToSlide(currentIndex > 0 ? currentIndex - 1 : slides.length - 1);
+  });
 })();
