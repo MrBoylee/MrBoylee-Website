@@ -10,7 +10,7 @@
 .bd-root img{ display:block; max-width:100%; }
 
 .bd-disclosure{
-  margin:0 0 18px; padding:10px 14px; font-size:12.5px; color:var(--bd-muted);
+  margin:16px 0 18px; padding:10px 14px; font-size:12.5px; color:var(--bd-muted);
   background:#faf8f5; border:1px solid var(--bd-line); border-radius:10px;
   font-family:Arial,Helvetica,sans-serif;
 }
