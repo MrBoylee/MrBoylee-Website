@@ -7,7 +7,7 @@
   --ars-accent:#8a5c0d; --ars-accent-ink:#6d490a;
   --ars-bg:#ffffff; --ars-soft:#faf9f7; --ars-radius:16px;
   --ars-shadow:0 14px 38px rgba(20,22,27,.12);
-  box-sizing:border-box; max-width:1180px; margin:0 auto; padding:10px 4px 48px;
+  box-sizing:border-box; max-width:1180px; margin:0 auto; padding:3px 4px 48px;
   font-family:"Helvetica Neue",Arial,sans-serif; color:var(--ars-ink);
   line-height:1.55; -webkit-font-smoothing:antialiased;
 }
