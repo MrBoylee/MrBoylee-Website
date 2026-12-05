@@ -138,7 +138,7 @@
     wrap.className = 'ars-video';
     if (yt) {
       var ifr = document.createElement('iframe');
-      ifr.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&mute=1&playsinline=1&controls=0';
+      ifr.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&mute=1&playsinline=1';
       ifr.setAttribute('allowfullscreen', '');
       ifr.setAttribute('allow', 'autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
       ifr.loading = 'lazy';
@@ -148,7 +148,7 @@
     }
     if (/\.(mp4|webm|ogv|ogg|mov|m4v)(\?|#|$)/i.test(url) || /cloudinary\.com/i.test(url)) {
       var v = document.createElement('video');
-      v.controls = false;
+      v.controls = true;
       v.autoplay = true;
       v.muted = true;
       v.loop = true;
@@ -313,8 +313,6 @@
 
       slideVideo = vid.querySelector('video');
       if (slideVideo) {
-        slideVideo.controls = false;
-        slideVideo.removeAttribute('controls');
         slideVideo.autoplay = true;
         slideVideo.muted = true;
         slideVideo.loop = true;
@@ -530,7 +528,7 @@
 
     if (!App.endpoint || App.endpoint.indexOf('PASTE_YOUR') !== -1) {
       App.loading = false;
-      App.error = 'The Arsenal endpoint URL is not configured on the page yet.';
+      App.error = 'The Endpoint URL is not configured on the page yet.';
       render();
       return;
     }
